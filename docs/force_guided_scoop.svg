@@ -42,10 +42,13 @@
 <text x="740" y="653.0" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="28" font-weight="400" text-anchor="middle" dominant-baseline="text-before-edge" fill="#52645C">2mm 단위 추가 하강</text>
 <text x="740" y="695.56" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="28" font-weight="400" text-anchor="middle" dominant-baseline="text-before-edge" fill="#52645C">접촉 후 최대 7mm</text>
 <text x="740" y="738.12" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="28" font-weight="400" text-anchor="middle" dominant-baseline="text-before-edge" fill="#52645C">Z 하한까지 깊이 제한</text>
+<text x="740" y="780.68" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="28" font-weight="600" text-anchor="middle" dominant-baseline="text-before-edge" fill="#A33E23">Δ ≥ 2.5N이면 조기 종료</text>
 <text x="1270" y="583.0" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="35" font-weight="700" text-anchor="middle" dominant-baseline="text-before-edge" fill="#1C2C29">수직화 · CURL</text>
 <text x="1270" y="653.0" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="28" font-weight="400" text-anchor="middle" dominant-baseline="text-before-edge" fill="#52645C">현재 XYZ 고정 수직화</text>
 <text x="1270" y="695.56" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="28" font-weight="400" text-anchor="middle" dominant-baseline="text-before-edge" fill="#52645C">X 0 → -9.80 → -20mm</text>
 <text x="1270" y="738.12" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="28" font-weight="400" text-anchor="middle" dominant-baseline="text-before-edge" fill="#52645C">CURL 중 Y/Z 유지</text>
+<text x="1270" y="780.68" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="28" font-weight="600" text-anchor="middle" dominant-baseline="text-before-edge" fill="#A33E23">수직화 후 baseline 재측정</text>
+<text x="1270" y="823.24" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="28" font-weight="600" text-anchor="middle" dominant-baseline="text-before-edge" fill="#A33E23">CURL 중 Δ ≥ 12N이면 중단</text>
 <text x="1800" y="583.0" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="35" font-weight="700" text-anchor="middle" dominant-baseline="text-before-edge" fill="#1C2C29">벽 방향 접근</text>
 <text x="1800" y="653.0" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="28" font-weight="400" text-anchor="middle" dominant-baseline="text-before-edge" fill="#52645C">+X 2mm씩 · 최대 6mm</text>
 <text x="1800" y="695.56" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="28" font-weight="400" text-anchor="middle" dominant-baseline="text-before-edge" fill="#52645C">반력 증가 ≥ 5N이면 종료</text>
@@ -67,15 +70,18 @@
 <text x="1380" y="1018.0" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="52" font-weight="750" text-anchor="start" dominant-baseline="text-before-edge" fill="#A33E23">115.29mm</text>
 <text x="1380" y="1110.0" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="29" font-weight="400" text-anchor="start" dominant-baseline="text-before-edge" fill="#1C2C29">hit=1이면 같은 높이에서 한 번 더 힘 측정</text>
 <text x="1380" y="1170.0" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="29" font-weight="400" text-anchor="start" dominant-baseline="text-before-edge" fill="#52645C">Δ ≥ 1.3N이면 접촉 확정 → 추가 진입 단계로</text>
-<text x="1380" y="1255.0" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="29" font-weight="400" text-anchor="start" dominant-baseline="text-before-edge" fill="#52645C">접촉 미검출 → Z=250mm까지 상승 → 실패 전달</text>
+<text x="1380" y="1255.0" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="29" font-weight="400" text-anchor="start" dominant-baseline="text-before-edge" fill="#52645C">접촉 미검출 → 비상 후퇴 → 실패 전달</text>
 <text x="1380" y="1330.0" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="28" font-weight="400" text-anchor="start" dominant-baseline="text-before-edge" fill="#52645C">벽 접근은 반력 감지 여부와 함께 최대 거리를 적용</text>
 <rect x="105" y="1460" width="2390" height="235" fill="#EFF7F2"/>
 <rect x="105" y="1460" width="8" height="235" fill="#A33E23"/>
 <text x="145" y="1494.0" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="53" font-weight="750" text-anchor="start" dominant-baseline="text-before-edge" fill="#A33E23">15N</text>
 <text x="330" y="1508.0" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="32" font-weight="650" text-anchor="start" dominant-baseline="text-before-edge" fill="#1C2C29">진입 델타 하드리밋</text>
 <text x="145" y="1585.0" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="28" font-weight="400" text-anchor="start" dominant-baseline="text-before-edge" fill="#52645C">탐색·하한 재확인·추가 진입에 적용</text>
-<text x="1410" y="1494.0" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="53" font-weight="750" text-anchor="start" dominant-baseline="text-before-edge" fill="#A33E23">40N</text>
-<text x="1600" y="1508.0" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="32" font-weight="650" text-anchor="start" dominant-baseline="text-before-edge" fill="#1C2C29">축별 절대 힘 제한</text>
-<text x="1410" y="1585.0" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="28" font-weight="400" text-anchor="start" dominant-baseline="text-before-edge" fill="#52645C">각 힘 측정에서 max(|Fx|, |Fy|, |Fz|) 확인</text>
-<text x="1320" y="1720.0" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="27" font-weight="500" text-anchor="middle" dominant-baseline="text-before-edge" fill="#1C2C29">힘 한계 도달 또는 센서 조회 오류 → 예외 전달 · 후속 동작 중단</text>
+<text x="945" y="1494.0" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="53" font-weight="750" text-anchor="start" dominant-baseline="text-before-edge" fill="#A33E23">12N</text>
+<text x="1135" y="1508.0" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="32" font-weight="650" text-anchor="start" dominant-baseline="text-before-edge" fill="#1C2C29">CURL 델타 하드리밋</text>
+<text x="945" y="1585.0" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="28" font-weight="400" text-anchor="start" dominant-baseline="text-before-edge" fill="#52645C">수직화 후 재측정한 baseline 기준</text>
+<text x="1745" y="1494.0" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="53" font-weight="750" text-anchor="start" dominant-baseline="text-before-edge" fill="#A33E23">40N</text>
+<text x="1935" y="1508.0" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="32" font-weight="650" text-anchor="start" dominant-baseline="text-before-edge" fill="#1C2C29">축별 절대 힘 제한</text>
+<text x="1745" y="1585.0" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="28" font-weight="400" text-anchor="start" dominant-baseline="text-before-edge" fill="#52645C">각 힘 측정에서 max(|Fx|, |Fy|, |Fz|) 확인</text>
+<text x="1320" y="1720.0" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="27" font-weight="500" text-anchor="middle" dominant-baseline="text-before-edge" fill="#1C2C29">힘 한계 도달 → 비상 후퇴(-X 20mm, +Z 30mm → 80mm 상승 → 홈) → 예외 전달 · 후속 동작 중단</text>
 </svg>
