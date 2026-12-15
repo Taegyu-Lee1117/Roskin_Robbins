@@ -55,10 +55,10 @@
 <text x="1082" y="708.0" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="24" font-weight="400" text-anchor="start" dominant-baseline="text-before-edge" fill="#52645C">1mm 하강 · 1.3N 연속 2회</text>
 <circle cx="1060" cy="776" r="4" fill="#146A5D"/>
 <text x="1082" y="764.0" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="28" font-weight="700" text-anchor="start" dominant-baseline="text-before-edge" fill="#146A5D">추가 진입</text>
-<text x="1082" y="807.0" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="24" font-weight="400" text-anchor="start" dominant-baseline="text-before-edge" fill="#52645C">2mm씩 · 최대 7mm</text>
+<text x="1082" y="807.0" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="24" font-weight="400" text-anchor="start" dominant-baseline="text-before-edge" fill="#52645C">2mm씩 · 최대 7mm · 2.5N 조기 종료</text>
 <circle cx="1060" cy="875" r="4" fill="#146A5D"/>
 <text x="1082" y="863.0" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="28" font-weight="700" text-anchor="start" dominant-baseline="text-before-edge" fill="#146A5D">수직화 · CURL</text>
-<text x="1082" y="906.0" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="24" font-weight="400" text-anchor="start" dominant-baseline="text-before-edge" fill="#52645C">회전과 X축 후퇴 결합</text>
+<text x="1082" y="906.0" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="24" font-weight="400" text-anchor="start" dominant-baseline="text-before-edge" fill="#52645C">기준값 재측정 · 회전+X 후퇴 · 12N</text>
 <circle cx="1060" cy="974" r="4" fill="#146A5D"/>
 <text x="1082" y="962.0" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="28" font-weight="700" text-anchor="start" dominant-baseline="text-before-edge" fill="#146A5D">제한된 벽 접근</text>
 <text x="1082" y="1005.0" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="24" font-weight="400" text-anchor="start" dominant-baseline="text-before-edge" fill="#52645C">반력 감시 · 최대 6mm</text>
@@ -87,5 +87,5 @@
 <text x="105" y="1310.0" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="30" font-weight="700" text-anchor="start" dominant-baseline="text-before-edge" fill="#1C2C29">주문 완료와 로봇 준비를 구분</text>
 <text x="105" y="1372.0" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="29" font-weight="400" text-anchor="start" dominant-baseline="text-before-edge" fill="#52645C">제품 제공 완료 → 주문 COMPLETED     홈 복귀 성공 → 로봇 IDLE</text>
 <text x="1530" y="1310.0" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="30" font-weight="700" text-anchor="start" dominant-baseline="text-before-edge" fill="#A33E23">모션 오류 발생 시</text>
-<text x="1530" y="1372.0" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="29" font-weight="400" text-anchor="start" dominant-baseline="text-before-edge" fill="#52645C">후속 동작 중단 → 오류 상태 전달</text>
+<text x="1530" y="1372.0" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="29" font-weight="400" text-anchor="start" dominant-baseline="text-before-edge" fill="#52645C">후속 동작 중단 → 오류 상태 전달 (스쿠핑은 비상 후퇴 후)</text>
 </svg>
