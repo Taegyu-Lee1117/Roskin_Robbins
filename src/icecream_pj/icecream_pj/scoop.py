@@ -41,23 +41,29 @@ class ScoopMotion:
             raise RuntimeError(f"{step}: 축별 절대 힘 한계({c.F_EMERGENCY_LIMIT:g}N) 도달")
         return force
 
-    def _entry_baseline(self):
+    def _baseline(self, step):
         samples = []
         for index in range(c.ENTRY_BASELINE_SAMPLES):
             if index:
                 self.r.wait(c.ENTRY_BASELINE_SAMPLE_GAP)
-            samples.append(self._checked_force("ENTRY_BASELINE"))
+            samples.append(self._checked_force(step))
         fx, fz = (sum(sample[axis] for sample in samples) / len(samples) for axis in (0, 2))
-        self.r.log(f"ENTRY_BASELINE 평균 Fx={fx:.3f} Fz={fz:.3f}")
+        self.r.log(f"{step} 평균 Fx={fx:.3f} Fz={fz:.3f}")
         return fx, fz
 
-    def _entry_delta(self, baseline, step):
+    def _entry_baseline(self):
+        return self._baseline("ENTRY_BASELINE")
+
+    def _delta(self, baseline, step, limit):
         force = self._checked_force(step)
         delta = math.hypot(force[0] - baseline[0], force[2] - baseline[1])
         self.r.log(f"{step} delta_xz={delta:.2f}N")
-        if delta >= c.F_ENTRY_HARD_LIMIT_DELTA:
-            raise RuntimeError(f"{step}: 진입 델타 하드리밋({c.F_ENTRY_HARD_LIMIT_DELTA:g}N) 도달")
+        if delta >= limit:
+            raise RuntimeError(f"{step}: 델타 하드리밋({limit:g}N) 도달")
         return delta
+
+    def _entry_delta(self, baseline, step):
+        return self._delta(baseline, step, c.F_ENTRY_HARD_LIMIT_DELTA)
 
     def _probe_surface(self, baseline):
         pose = self.r.current_tcp_pose()
@@ -87,21 +93,26 @@ class ScoopMotion:
             pose[2] = max(contact_z - depth, c.ENTRY_MIN_Z)
             self.r.movel(pose, "ENTRY_EXTRA", c.VEL_X_ICE_ENTRY_FAST, c.ACC_X_ICE_ENTRY_FAST)
             self.r.wait(c.ENTRY_Z_SETTLE_WAIT)
-            self._entry_delta(baseline, "ENTRY_EXTRA")
+            delta = self._entry_delta(baseline, "ENTRY_EXTRA")
+            # v7: 저항이 커지면 바닥 긁힘으로 보고 추가 진입을 일찍 끝낸다.
+            if delta >= c.F_EXTRA_STOP_DELTA:
+                self.r.log(f"ENTRY_EXTRA 조기 종료 깊이={depth:.1f}mm delta={delta:.2f}N")
+                break
 
     def _curl(self):
         pose = self.r.current_tcp_pose()
         vertical = pose[:3] + list(c.SCOOP_VERTICAL_ORIENTATION)
         self.r.movel(vertical, "SCOOP_VERTICAL", c.VEL_X_SCOOP_CURL, c.ACC_X_SCOOP_CURL)
-        self.r.wait(c.SCOOP_STEP_SETTLE_WAIT)
-        self._checked_force("SCOOP_VERTICAL")
+        # 자세가 크게 바뀌었으므로 정지 후 CURL 기준값을 다시 잰다.
+        self.r.wait(c.CURL_BASELINE_SETTLE_WAIT)
+        baseline = self._baseline("CURL_BASELINE")
 
         x, y, z = self.r.current_tcp_pose()[:3]
         for index, (dx, rx, ry, rz) in enumerate(c.SCOOP_CURL_SEQUENCE, start=1):
             step = f"SCOOP_CURL_{index}"
             self.r.movel([x + dx, y, z, rx, ry, rz], step, c.VEL_X_SCOOP_CURL, c.ACC_X_SCOOP_CURL)
             self.r.wait(c.SCOOP_STEP_SETTLE_WAIT)
-            self._checked_force(step)
+            self._delta(baseline, step, c.F_CURL_HARD_LIMIT_DELTA)
 
     def _approach_wall(self):
         pose = self.r.current_tcp_pose()
@@ -128,14 +139,41 @@ class ScoopMotion:
             self.r.movel(pose, "SCOOP_LIFT", c.VEL_X_SCOOP_LIFT_FAST, c.ACC_X_SCOOP_LIFT_FAST)
             self._checked_force("SCOOP_LIFT")
 
+    def _abort_retreat(self):
+        """힘 한계 초과 시 스쿱을 재료 밖으로 빼내고 홈으로 복귀한다.
+
+        탈출 중에는 힘 예외를 던지지 않고 기록만 한다.
+        """
+        self.r.log("!! 비상 후퇴 시작")
+        pose = self.r.current_tcp_pose()
+        pose[0] -= c.ABORT_RETREAT_X
+        pose[2] += c.ABORT_RETREAT_Z
+        self.r.movel(pose, "ABORT_RETREAT", c.VEL_X_SCOOP_LIFT_FAST, c.ACC_X_SCOOP_LIFT_FAST)
+        target_z = pose[2] + c.ABORT_LIFT_Z
+        while pose[2] < target_z:
+            pose[2] = min(pose[2] + c.SCOOP_LIFT_STEP, target_z)
+            self.r.movel(pose, "ABORT_LIFT", c.VEL_X_SCOOP_LIFT_FAST, c.ACC_X_SCOOP_LIFT_FAST)
+        self.r.movejx_scoop(c.P_HOME, "ABORT_HOME", c.VEL_J_SCOOP_SAFE, c.ACC_J_SCOOP_SAFE)
+        self.r.log("!! 비상 후퇴 완료, 홈 복귀")
+
     def scoop(self, lane_dy):
+        try:
+            self._scoop(lane_dy)
+        except RuntimeError as error:
+            self.r.log(f"!! 스쿠핑 중단: {error}")
+            try:
+                self._abort_retreat()
+            except Exception as retreat_error:
+                self.r.log(f"!! 비상 후퇴 실패: {retreat_error}")
+            raise
+
+    def _scoop(self, lane_dy):
         self.r.movel(c.with_lane_dy(c.P_SCOOP_PRE_ENTRY, lane_dy), "P_SCOOP_PRE_ENTRY",
                      c.VEL_X_ICE_APPROACH_FAST, c.ACC_X_ICE_APPROACH_FAST)
         self.r.wait(0.5)
 
         baseline = self._entry_baseline()
         if not self._probe_surface(baseline):
-            self._lift_to(c.P_EN_APP[2])
             raise RuntimeError("Z 하한까지 재료 접촉을 확인하지 못해 스쿠핑을 중단했습니다.")
 
         self._enter_extra_depth(baseline)

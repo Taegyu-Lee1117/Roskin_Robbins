@@ -128,6 +128,8 @@ F_ENTRY_HARD_LIMIT_DELTA = 15.0
 ENTRY_CONSEC_HIT_NEEDED = 2
 ENTRY_EXTRA_DEPTH = 7.0
 ENTRY_EXTRA_STEP = 2.0
+# v7: 추가 진입 중 기준값 대비 변화량이 이 값을 넘으면 진입을 끝낸다.
+F_EXTRA_STOP_DELTA = 2.5
 
 # 팀 실험 v7의 ZYZ 자세와 X 후퇴량. 첫 자세 전환은 X를 고정한다.
 SCOOP_VERTICAL_ORIENTATION = (0.0, -170.0, 0.0)
@@ -137,6 +139,9 @@ SCOOP_CURL_SEQUENCE = (
     (-20.0, 179.96, -108.00, -178.94),
 )
 SCOOP_STEP_SETTLE_WAIT = 0.2
+# v7: 수직화 후 CURL 직전에 기준값을 다시 재고, CURL 중 변화량을 감시한다.
+CURL_BASELINE_SETTLE_WAIT = 0.6
+F_CURL_HARD_LIMIT_DELTA = 12.0
 
 # +X 벽을 향한 이동은 CURL 종료점에서 6mm 이내로 제한한다.
 WALL_APPROACH_STEP = 2.0
@@ -144,6 +149,11 @@ WALL_APPROACH_MAX = 6.0
 F_WALL_RESISTANCE_DELTA = 5.0
 SCOOP_RETREAT_X = 5.0
 SCOOP_LIFT_STEP = 25.0
+
+# v7: 힘 한계 초과 시 통 밖으로 빼낸 뒤(-X 20mm, +Z 30mm) 분할 상승하고 홈으로 복귀한다.
+ABORT_RETREAT_X = 20.0
+ABORT_RETREAT_Z = 30.0
+ABORT_LIFT_Z = 80.0
 
 # 측정한 Fx/Fy/Fz 중 어느 축이든 절댓값이 한계에 도달하면 동작을 중단한다.
 F_EMERGENCY_LIMIT = 40.0
